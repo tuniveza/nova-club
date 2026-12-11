@@ -3,7 +3,7 @@
 //                   set up (full moon = wide open, crescent = filling up, new moon = fully booked).
 //   DayOrbit:       one day's opening hours as an orbit from 10am to 11pm, with bookings as dark blocks, the Hybrid
 //                   Loop setup time, and your session as a glowing bar you can tap or drag along.
-package com.novacane.novaclub
+package uk.co.novacane.novaclub
 
 // Layout, drawing, touch and text tools
 import androidx.compose.foundation.Canvas

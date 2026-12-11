@@ -1,5 +1,5 @@
 // Same package name as NovaScreens.kt, so the screens can use these effects
-package com.novacane.novaclub
+package uk.co.novacane.novaclub
 
 // Animation tools
 import androidx.compose.animation.core.LinearEasing

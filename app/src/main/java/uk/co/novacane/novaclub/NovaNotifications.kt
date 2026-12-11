@@ -1,5 +1,5 @@
 // Same package name as NovaScreens.kt, so the screens can send notifications
-package com.novacane.novaclub
+package uk.co.novacane.novaclub
 
 // Android's permission and system-service tools
 import android.Manifest

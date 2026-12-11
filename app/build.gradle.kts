@@ -7,11 +7,20 @@ plugins {
 
 // Private settings live in local.properties, which git ignores (see README):
 //   novaclub.googleCalendarApiKey=YOUR_KEY
+//   novaclub.terminalKey=THE_SAME_AS_CLUB_TERMINAL_KEY_ON_NOVA_BOT   (live Tap to Pay, release builds only)
 val localProperties = Properties().apply {
     val file = rootProject.file("local.properties")
     if (file.exists()) file.inputStream().use { load(it) }
 }
 val googleCalendarApiKey: String = localProperties.getProperty("novaclub.googleCalendarApiKey", "")
+val terminalKey: String = localProperties.getProperty("novaclub.terminalKey", "")
+// The release signing key, if there is one: keystore.properties (git ignores it) with
+//   storeFile=/path/to/novaclub.jks  storePassword=…  keyAlias=…  keyPassword=…
+// Without it, release builds are signed with the debug key: fine to install on your own phone, not for the Play Store.
+val keystoreProperties = Properties().apply {
+    val file = rootProject.file("keystore.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
 
 android {
     namespace = "uk.co.novacane.novaclub"
@@ -21,7 +30,7 @@ android {
 
     defaultConfig {
         applicationId = "uk.co.novacane.novaclub"
-        minSdk = 24
+        minSdk = 26   // Stripe Terminal needs Android 8 (Tap to Pay itself needs Android 13, checked when it starts)
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
@@ -29,10 +38,27 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         buildConfigField("String", "GOOGLE_CALENDAR_API_KEY", "\"$googleCalendarApiKey\"")
+        buildConfigField("String", "TERMINAL_KEY", "\"$terminalKey\"")
+    }
+
+    signingConfigs {
+        if (keystoreProperties.getProperty("storeFile") != null) {
+            create("release") {
+                storeFile = file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+            }
+        }
     }
 
     buildTypes {
+        // The debug build installs alongside the real one, as "Nova Club Test" (test-mode Tap to Pay)
+        debug {
+            applicationIdSuffix = ".debug"
+        }
         release {
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
             optimization {
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
@@ -58,6 +84,9 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.stripe.terminal.core)
+    implementation(libs.stripe.terminal.taptopay)
+    implementation(libs.zxing.core)
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)

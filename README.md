@@ -8,7 +8,7 @@
 
 [![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white)](https://developer.android.com/compose)
 [![Material 3](https://img.shields.io/badge/Material-3-757575?logo=materialdesign&logoColor=white)](https://m3.material.io)
-[![Android](https://img.shields.io/badge/Android-7.0%2B%20(API%2024)-3DDC84?logo=android&logoColor=white)](https://developer.android.com)
+[![Android](https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-3DDC84?logo=android&logoColor=white)](https://developer.android.com)
 [![Tests](https://img.shields.io/badge/tests-JUnit-2EA44F)](#tests)
 [![Nova suite](https://img.shields.io/badge/part%20of-nova--suite-B026FF)](https://github.com/tuniveza/nova-suite)
 
@@ -46,6 +46,12 @@ when a booking lands or a time frees up.
 - **Deals and notifications** (`NovaNotifications.kt`): a flash-sale deal carousel and custom
   notifications.
 - **Mixes**: order a mix and keep track of drafts and revisions.
+- **Tap to Pay** (`TapToPayActivity`, `NovaTapToPay.kt`): the phone takes card payments when the
+  client taps their card on it, through Stripe Terminal and Nova Bot's `/club/terminal/…`. Opened
+  from the **Tap to Pay** pill on Home. Debug builds are Stripe test mode with the simulated reader,
+  and **Run full test** checks a £1.00 payment and a declined card end to end (no real money).
+  Release builds are test mode too until they're built with `novaclub.terminalKey` in
+  `local.properties` (the same as `CLUB_TERMINAL_KEY` on Nova Bot); then they take real money.
 - **Sound** (`NovaSound.kt`): a quiet ambient loop and soft effects for taps, switches and
   bookings, all generated from scratch by `tools/make_sounds.py`. Both can be turned off.
 - **Works without any setup**: with no Worker address and no Google key, it shows built-in
@@ -97,7 +103,7 @@ flowchart LR
    ./gradlew :app:installDebug         # onto a connected phone or emulator
    ```
 
-2. Run it on a phone or emulator with Android 7.0 (API 24) or newer.
+2. Run it on a phone or emulator with Android 8.0 (API 26) or newer (Tap to Pay needs Android 13 and NFC).
 
 It builds and runs with no keys at all.
 
@@ -139,6 +145,14 @@ passwords outside the repository (or in an ignored `keystore.properties`).
 fit around bookings and the Hybrid Loop setup, start times and how open a day is, London time
 and late sessions across midnight, spotting new bookings, cancellations and moves, and the
 Worker winning over an older copy of Google Calendar.
+
+`TapToPayLogicTest.kt` covers Tap to Pay's amounts and that debug builds only take test money.
+`TapToPayFullTest.kt` runs the whole Tap to Pay test on a connected phone, against the real Nova
+Bot and Stripe test mode with the simulated reader (it needs `STRIPE_TEST_SECRET_KEY` on Nova Bot):
+
+```sh
+./gradlew :app:connectedDebugAndroidTest
+```
 
 ## Project layout
 

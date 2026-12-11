@@ -1,5 +1,5 @@
 // Same package name as NovaScreens.kt, so the screens can use these colours
-package com.novacane.novaclub
+package uk.co.novacane.novaclub
 
 // Pulls in the Material 3 theme building blocks
 import androidx.compose.material3.MaterialTheme

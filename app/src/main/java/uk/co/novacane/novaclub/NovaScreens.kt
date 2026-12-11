@@ -1,7 +1,9 @@
 // Change this to match your own project's package name
-package com.novacane.novaclub
+package uk.co.novacane.novaclub
 
 // Lets us draw a coloured border round a card
+import android.content.Intent
+import uk.co.novacane.novaclub.TapToPayActivity
 import androidx.compose.foundation.BorderStroke
 // Lets us paint a background colour behind something
 import androidx.compose.foundation.background
@@ -435,6 +437,8 @@ fun NovaCard(border: BorderStroke? = BorderStroke(1.dp, NovaEdgeGradient), conte
 @Composable
 fun HomeScreen(tier: Tier, onOpenMembership: () -> Unit) {
     val sound = LocalNovaSound.current
+    // Needed to open Tap to Pay
+    val context = LocalContext.current
     // Lets us buzz the phone gently when a stripe is tapped
     val haptics = LocalHapticFeedback.current
     // Which area is showing (kept if the screen is rebuilt, e.g. when the phone turns)
@@ -467,6 +471,8 @@ fun HomeScreen(tier: Tier, onOpenMembership: () -> Unit) {
                             SoundPill("✦", "Sounds", on = sound.effectsOn) { sound.setEffects(!sound.effectsOn) }
                         }
                     }
+                    // Tap to Pay: take a card payment on this phone (its own activity)
+                    TapToPayPill { sound?.play(Sfx.SWITCH); context.startActivity(Intent(context, TapToPayActivity::class.java)) }
                     StarDivider(modifier = Modifier.padding(top = 10.dp))
                 }
             }

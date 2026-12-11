@@ -1,5 +1,5 @@
 // Change this to match your own project's package name
-package com.novacane.novaclub
+package uk.co.novacane.novaclub
 
 // ---------- MEMBERSHIP TIERS ----------
 // Each tier has a display name and a monthly price in pounds

@@ -1,7 +1,7 @@
 // Keeps Nova Club in step with the studio calendar from anywhere in the app (not just the Book screen), remembers what
 // it saw last time (so bookings made while the app was closed are celebrated when it opens), and draws the
 // full-screen celebration when a booking lands or frees up.
-package com.novacane.novaclub
+package uk.co.novacane.novaclub
 
 import android.content.Context
 import androidx.compose.foundation.Canvas

@@ -1,7 +1,7 @@
 // Nova Club's sound: a quiet ambient track that loops while the app is open, and soft sound effects for taps,
 // switches and bookings. Both can be turned off, and the choice is remembered. (The sounds are made by
 // tools/make_sounds.py and live in res/raw.)
-package com.novacane.novaclub
+package uk.co.novacane.novaclub
 
 import android.content.Context
 import android.media.AudioAttributes

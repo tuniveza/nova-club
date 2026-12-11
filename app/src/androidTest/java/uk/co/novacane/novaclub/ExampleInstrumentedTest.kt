@@ -19,6 +19,7 @@ class ExampleInstrumentedTest {
     fun useAppContext() {
         // Context of the app under test.
         val appContext = InstrumentationRegistry.getInstrumentation().targetContext
-        assertEquals("uk.co.novacane.novaclub", appContext.packageName)
+        // (debug builds are uk.co.novacane.novaclub.debug, so they install alongside the real app)
+        assertTrue(appContext.packageName.startsWith("uk.co.novacane.novaclub"))
     }
 }

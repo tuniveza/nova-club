@@ -1,4 +1,4 @@
-package com.novacane.novaclub
+package uk.co.novacane.novaclub
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

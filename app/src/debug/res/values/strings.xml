@@ -1,0 +1,4 @@
+<resources>
+    <!-- The debug build's name on the phone, so it can't be mistaken for the real app -->
+    <string name="app_name">Nova Club Test</string>
+</resources>

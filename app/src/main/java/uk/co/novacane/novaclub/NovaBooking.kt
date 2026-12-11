@@ -1,6 +1,4 @@
-// The booking calendar's brain: days, studio hours, when the studio is already booked, and which sessions fit.
-// Plain Kotlin with no screen code, so it can be tested on its own (see BookingLogicTest).
-package com.novacane.novaclub
+package uk.co.novacane.novaclub
 
 // Talking to Google Calendar over the internet, and reading its answer
 import java.io.IOException
@@ -46,8 +44,10 @@ const val CALENDAR_SYNC_SECONDS = 3               // anywhere else in the app
 const val CALENDAR_SYNC_FAST_SECONDS = 1          // while the Book screen is open
 const val CALENDAR_SYNC_RETRY_SECONDS = 5          // after a failed read (no signal, calendar unreachable)
 
-// Novabot's worker, which reads the studio's bookings for the app (blank = Google Calendar only)
-const val STUDIO_WORKER_URL = "https://novacane-worker.novacane-studio.workers.dev"
+// Novabot's worker, which reads the studio's bookings for the app (blank = Google Calendar only). Novabot lives on
+// the studio's own server now; the old workers.dev address only redirects here, and Android won't follow that for
+// Tap to Pay's POSTs.
+const val STUDIO_WORKER_URL = "https://nova.novacane.co.uk"
 // How long the Google Calendar answer is reused (the worker has the latest, so this backup can lag a little)
 const val GOOGLE_CALENDAR_REUSE_SECONDS = 15
 

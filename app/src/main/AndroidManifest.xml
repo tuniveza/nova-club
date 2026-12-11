@@ -6,8 +6,16 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Lets the booking calendar read the studio's Google Calendar -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Tap to Pay: Stripe checks where each card payment happens (asked for when a payment starts).
+         Approximate location from Android 12; Stripe's SDK adds precise location for Android 11 and older. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- Tap to Pay: so the payment sounds aren't muted -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <!-- Tap to Pay reads the card over NFC (not required, so phones without it can still install the app) -->
+    <uses-feature android:name="android.hardware.nfc" android:required="false" />
 
     <application
+        android:name=".NovaClubApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -28,6 +36,13 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- Tap to Pay: the phone takes card payments (opened from Home) -->
+        <activity
+            android:name=".TapToPayActivity"
+            android:exported="false"
+            android:label="Tap to Pay"
+            android:theme="@style/Theme.NovaClub"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
